@@ -4,7 +4,7 @@
 
 ### ✨ *See The Next Move By Moonlight* ✨
 
-![Version](https://img.shields.io/badge/🏷️_version-v40.1.0-6c5ce7?style=for-the-badge)
+![Version](https://img.shields.io/badge/🏷️_version-v50.1.0-6c5ce7?style=for-the-badge)
 ![Tabs](https://img.shields.io/badge/🗂️_tabs-9-0984e3?style=for-the-badge)
 ![Engines](https://img.shields.io/badge/🤖_engines-10-00b894?style=for-the-badge)
 ![Books](https://img.shields.io/badge/📚_opening_books-54-e17055?style=for-the-badge)
