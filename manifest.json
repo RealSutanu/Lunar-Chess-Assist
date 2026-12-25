@@ -1,0 +1,141 @@
+{
+  "manifest_version": 3,
+  "name": "Lunar Chess Assist",
+  "version": "50.0.0",
+  "description": "",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "debugger",
+    "windows",
+    "offscreen",
+    "tabs",
+    "webNavigation",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.chess.com/*",
+    "https://chess.com/*",
+    "https://*.chess.com/*",
+    "https://api.timezonedb.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://api.github.com/*",
+    "https://lichess.org/*",
+    "https://worldchess.com/*",
+    "https://fonts.googleapis.com/*",
+    "https://text-and-audio.chess.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "puzzle.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "lib/chess_min.js",
+        "lib/maia3/maia3-tokenizer.js",
+        "utils/const.js",
+        "utils/config.js",
+        "utils/style-policy.js",
+        "utils/playstyle-wire.js",
+        "utils/premove-logic.js",
+        "utils/pre-analyze.js",
+        "utils/pre-analyze-icons.js",
+        "utils/pre-analyze-ui.js",
+        "utils/repertoire.js",
+        "utils/ovum-engine.js",
+        "utils/engine-pipeline.js",
+        "utils/engines.js",
+        "utils/func.js",
+        "utils/draw.js",
+        "visual/fake-title.js",
+        "visual/fake-title-wire.js",
+        "visual/elo-modifier.js",
+        "visual/lunar-menu.js",
+        "utils/tempo.js",
+        "utils/tempo-runtime.js",
+        "utils/retired-features.js",
+        "utils/ultra-bullet.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "a.js",
+        "interceptor.js",
+        "b.js",
+        "lib/chess_min.js",
+        "lib/komodo.js",
+        "lib/komodo.wasm",
+        "lib/stockfish.wasm",
+        "lib/stockfish.js",
+        "lib/stockfish19.js",
+        "lib/stockfish19.wasm",
+        "lib/torch.js",
+        "lib/torch.wasm",
+        "book/book.bin",
+        "book/komodo.bin",
+        "book/fischer.bin",
+        "book/gambit.bin",
+        "book/karpov.bin",
+        "book/kasparov.bin",
+        "book/rodent.bin",
+        "book/tal.bin",
+        "book/titans.bin",
+        "audio.html",
+        "popup/index.html",
+        "lib/maia3/all_moves.json",
+        "lib/maia3/all_moves_reversed.json",
+        "lib/maia3/maia3-5m.onnx",
+        "lib/maia3/maia3-engine.js",
+        "lib/maia3/maia3-tokenizer.js",
+        "lib/maia3/maia3-worker.js",
+        "lib/ort/ort-wasm-simd-threaded.wasm",
+        "lib/ort/ort-wasm-simd.wasm",
+        "lib/ort/ort-wasm-threaded.js",
+        "lib/ort/ort-wasm-threaded.wasm",
+        "lib/ort/ort-wasm-threaded.worker.js",
+        "lib/ort/ort-wasm.wasm",
+        "lib/ort/ort.min.js",
+        "lib/ort/ort.wasm.min.js",
+        "analyze/engine/torch.js",
+        "analyze/engine/torch.wasm",
+        "analyze/index.html",
+        "book/*.bin"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  }
+}
